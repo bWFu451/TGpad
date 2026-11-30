@@ -26,6 +26,8 @@
 git clone https://github.com/bWFu451/TGpad.git
 ```
 
+### Linux и macOS
+
 **Chromium, Chrome, Brave, Edge**
 
 1. Открой `chrome://extensions`.
@@ -65,6 +67,35 @@ sudo rm /usr/lib/firefox/browser/extensions/tgpad@tgpad.local.xpi
 ```
 
 > Проверено на Firefox 158 в Arch Linux: расширение включается, панель появляется в версиях K и A.
+
+### Windows
+
+Инструкция для Windows пока не проверена на реальной системе.
+
+**Chrome, Edge, Brave**
+
+1. Скачай **Code → Download ZIP**, нажми на архив правой кнопкой и выбери «Извлечь всё».
+2. Перенеси папку в постоянное место, например в «Документы». Если её удалить или переместить, расширение перестанет работать.
+3. Открой `chrome://extensions` (в Edge `edge://extensions`) и включи «Режим разработчика».
+4. Нажми «Загрузить распакованное» и выбери папку, **внутри которой лежит `manifest.json`**. После распаковки это обычно вложенная `TGpad-master`.
+5. Обнови вкладку Telegram.
+
+**Firefox, временно**: так же, как описано выше, через `about:debugging#/runtime/this-firefox`.
+
+**Firefox, навсегда**: обычный Firefox неподписанные расширения не ставит. Подойдёт Firefox Developer Edition, Nightly или ESR.
+
+1. Открой PowerShell в папке с `manifest.json` (Windows 10 и новее) и собери расширение:
+
+   ```powershell
+   tar -a -c -f tgpad.zip manifest.json store.js icons.js telegram.js panel.js popup.js popup.html pixel.css icons LICENSE
+   Rename-Item tgpad.zip tgpad.xpi
+   ```
+
+2. Открой `about:config` и поставь `xpinstall.signatures.required` в `false`. Это отключает проверку подписи для **всех** расширений, поэтому не ставь файлы из непроверенных источников.
+3. Открой `about:addons`, нажми на шестерёнку, выбери «Установить дополнение из файла» и укажи `tgpad.xpi`.
+4. Обнови вкладку Telegram.
+
+### Фразы в разных браузерах
 
 База фраз у каждого браузера своя, между ними она не переносится.
 
