@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "TGpad",
+  "version": "0.1.0",
+  "description": "Отправка заготовленных фраз в Telegram Web одним нажатием.",
+  "permissions": ["storage"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_icon": "icons/48.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://web.telegram.org/k/*", "https://web.telegram.org/a/*"],
+      "js": ["store.js", "icons.js", "telegram.js", "panel.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["pixel.css"], "matches": ["https://web.telegram.org/*"] }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tgpad@tgpad.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

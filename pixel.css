@@ -1,0 +1,41 @@
+/* Пиксельная тема: общая для панели и попапа. */
+:host, :root {
+  --bg: #1b2140; --face: #2b3566; --hi: #5468b8; --lo: #10142b;
+  --ink: #f2f0e4; --dim: #a4add6; --accent: #ffcf4a; --ok: #5fd38d; --bad: #ff6b6b;
+}
+* { box-sizing: border-box; border-radius: 0 !important; }
+.px { font: 700 13px/1.3 "Courier New", "Liberation Mono", monospace; color: var(--ink); }
+.box {
+  background: var(--bg); padding: 8px; margin: 4px;
+  /* четыре тени без углов дают «срезанные» пиксельные углы */
+  box-shadow: 0 -4px var(--lo), 0 4px var(--lo), -4px 0 var(--lo), 4px 0 var(--lo);
+}
+button, textarea { font: inherit; color: inherit; border: 0; margin: 0; }
+button {
+  background: var(--face); padding: 6px 8px; cursor: pointer; text-align: left;
+  box-shadow: inset 3px 3px var(--hi), inset -3px -3px var(--lo);
+}
+button:hover { background: #38458a; }
+button:active { box-shadow: inset 3px 3px var(--lo), inset -3px -3px var(--hi); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; }
+button:disabled { opacity: .4; cursor: default; }
+.gold { background: var(--accent); color: #2a1c00; box-shadow: inset 3px 3px #ffe9a3, inset -3px -3px #b07f12; }
+.gold:hover { background: #ffdb75; }
+.ico { width: 28px; height: 28px; padding: 6px; flex: none; }
+.ico svg, .logo { display: block; width: 16px; height: 16px; }
+svg { fill: currentColor; shape-rendering: crispEdges; }
+.row { display: flex; gap: 4px; align-items: center; }
+.grow { flex: 1; min-width: 0; }
+.list { display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; scrollbar-color: var(--hi) var(--lo); }
+.phrase { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.empty, .status { color: var(--dim); overflow-wrap: anywhere; }
+.status { min-height: 17px; margin-top: 6px; font-size: 12px; }
+.status.ok { color: var(--ok); }
+.status.bad { color: var(--bad); }
+textarea { width: 100%; padding: 6px; resize: vertical; background: var(--lo); min-height: 54px; }
+textarea::placeholder { color: var(--dim); }
+[hidden] { display: none !important; }
+/* панель на странице */
+.panel { width: 220px; }
+.bar { cursor: move; touch-action: none; user-select: none; margin-bottom: 8px; }
+.title { letter-spacing: 1px; }

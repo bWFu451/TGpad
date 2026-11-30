@@ -1,0 +1,22 @@
+# Ключ подписи и сборки расширения
+*.pem
+*.crx
+*.xpi
+*.zip
+web-ext-artifacts/
+
+# Секреты
+.env
+.env.*
+
+# Зависимости и логи
+node_modules/
+*.log
+
+# Система и редакторы
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

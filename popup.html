@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>TGpad</title>
+  <link rel="stylesheet" href="pixel.css">
+  <style>
+    body { margin: 0; width: 340px; background: var(--lo); padding: 4px; }
+    .head { margin-bottom: 8px; color: var(--accent); letter-spacing: 1px; }
+    form { margin-top: 8px; }
+    form .row { margin-top: 4px; justify-content: flex-end; }
+    .item { padding: 4px; background: var(--face); }
+  </style>
+</head>
+<body class="px">
+  <main class="box">
+    <div class="row head"><span id="logo"></span><span>TGpad: мои фразы</span></div>
+    <div id="list" class="list"></div>
+    <form id="form">
+      <textarea id="text" aria-label="Текст фразы" placeholder="Новая фраза..." maxlength="4096" required></textarea>
+      <div class="row">
+        <button type="button" id="cancel" hidden>Отмена</button>
+        <button type="submit" id="submit" class="gold">Добавить</button>
+      </div>
+    </form>
+  </main>
+  <script src="store.js"></script>
+  <script src="icons.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
