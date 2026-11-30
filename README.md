@@ -33,11 +33,40 @@ git clone https://github.com/bWFu451/TGpad.git
 3. Нажми «Загрузить распакованное» и выбери папку `TGpad`.
 4. Обнови вкладку Telegram.
 
-**Firefox** (пока не проверено, работает до перезапуска браузера)
+**Firefox, временно** (до перезапуска браузера)
 
 1. Открой `about:debugging#/runtime/this-firefox`.
 2. Нажми «Загрузить временное дополнение» и выбери `manifest.json`.
 3. Обнови вкладку Telegram.
+
+**Firefox в Arch Linux, навсегда**
+
+Сборка Firefox из репозиториев Arch разрешает неподписанные расширения в системной папке. В обычной сборке от Mozilla этот способ не сработает.
+
+1. Собери расширение в папке `TGpad` (нужен пакет `zip`). Имя файла менять нельзя: оно должно совпадать с ID расширения.
+
+   ```sh
+   rm -f tgpad@tgpad.local.xpi
+   zip -r -X tgpad@tgpad.local.xpi manifest.json *.js popup.html pixel.css icons LICENSE
+   ```
+
+2. Закрой Firefox и установи файл:
+
+   ```sh
+   sudo install -Dm644 tgpad@tgpad.local.xpi -t /usr/lib/firefox/browser/extensions/
+   ```
+
+3. Запусти Firefox. TGpad включится сам, значок можно найти в меню с пазлом.
+
+Расширение появится во всех профилях и у всех пользователей компьютера. Само оно не обновляется: после изменений в коде повтори шаги 1–3. Чтобы удалить, закрой Firefox и выполни:
+
+```sh
+sudo rm /usr/lib/firefox/browser/extensions/tgpad@tgpad.local.xpi
+```
+
+> Проверено на Firefox 158 в Arch Linux: расширение включается, панель появляется в версиях K и A.
+
+База фраз у каждого браузера своя, между ними она не переносится.
 
 ## Как пользоваться
 
